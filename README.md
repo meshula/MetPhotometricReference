@@ -12,6 +12,10 @@ This viewer is a practical web/USD testbed for that idea: a known grayscale targ
 
 Use the `?` menu in the app to open the built-in Help modal for the current controls, stage switching, dropped-asset workflow, transform shortcuts, and viewer settings.
 
+## Live Demo
+
+https://met-photometric-reference.vercel.app/
+
 ## Runtime Assets
 
 Vite serves everything in `public/` from the web root:
