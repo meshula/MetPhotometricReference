@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "Canonical ColorChecker color-test environment. Composed from four conceptual sublayers (lighting, chart, studio, annotations). Units: cm, Y-up."
+    metersPerUnit = 0.01
+    subLayers = [
+        @layers/lighting.usda@,
+        @layers/chart.usda@,
+        @layers/grayscale.usda@,
+        @layers/spheres.usda@,
+        @layers/studio.usda@,
+        @layers/annotations.usda@,
+        @layers/reference.usda@
+    ]
+    upAxis = "Y"
+)
+
+over "World"
+{
+    float3[] extentsHint = [(-150, -4, -91), (150, 200, 170)]
+
+    over "Lighting" (
+        variants = {
+            string lightingMode = "emissive_geo"
+        }
+    )
+    {
+    }
+
+    def Camera "ReviewCam"
+    {
+        float2 clippingRange = (339.9117, 876.215)
+        float focalLength = 25.734083
+        float horizontalAperture = 36
+        token projection = "perspective"
+        float verticalAperture = 24
+        double3 xformOp:translate = (0, 98, 647.5633762587331)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

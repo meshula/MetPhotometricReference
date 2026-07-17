@@ -1,0 +1,798 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Scope "Materials" (
+        prepend references = @../mtl/chip_materials.usda@</Materials>
+    )
+    {
+    }
+
+    def Xform "Grayscale"
+    {
+        quatf xformOp:orient = (0.70710677, -0.70710677, -0, -0)
+        double3 xformOp:translate = (0, 1.0625, -8.4)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def "Board" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/plate>
+            float3 xformOp:scale = (36.933945, 8.424634, 1)
+            double3 xformOp:translate = (1.766972521729727, 4.212317167423437, -0.5625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_05" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_05>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-14.059511158342188, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_10>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-12.497343251859723, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_15" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_15>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-10.935175345377257, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_20" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_20>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-9.373007438894792, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_25" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_25>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-7.810839532412326, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_30" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_30>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-6.248671625929861, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_35" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_35>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-4.686503719447396, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_40" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_40>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-3.1243358129649295, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_45" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_45>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (-1.5621679064824647, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_50" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_50>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (0, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_55" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_55>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (1.5621679064824665, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_60" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_60>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (3.1243358129649312, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_65" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_65>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (4.686503719447396, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_70" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_70>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (6.248671625929861, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_75" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_75>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (7.810839532412329, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_80" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_80>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (9.373007438894794, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_85" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_85>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (10.935175345377258, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_90" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_90>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (12.497343251859723, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "gray_95" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/gray_95>
+            float3 xformOp:scale = (1.2809777, 2.64, 0.125)
+            double3 xformOp:translate = (14.059511158342188, 3.3200000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Xform "Labels" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/label_ink>
+
+            def "lbl_05_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-14.210402376581971, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_10_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_1>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-12.829303931987248, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_10_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-12.467165008211767, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_15_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_1>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-11.267136025504781, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_15_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-10.9049971017293, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_20_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_2>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-9.704968119022316, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_20_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-9.342829195246836, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_25_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_2>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-8.14280021253985, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_25_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-7.780661288764369, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_30_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_3>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-6.580632306057384, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_30_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-6.2184933822819035, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_35_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_3>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-5.01846439957492, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_35_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-4.656325475799439, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_40_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_4>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-3.456296493092453, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_40_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-3.0941575693169723, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_45_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_4>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-1.8941285866099886, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_45_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-1.531989662834508, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_50_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-0.3319606801275239, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_50_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (0.030178243647956737, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_55_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (1.2302072263549426, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_55_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (1.5923461501304232, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_60_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_6>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (2.7923751328374076, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_60_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (3.1545140566128884, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_65_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_6>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (4.354543039319872, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_65_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (4.716681963095353, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_70_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_7>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (5.916710945802337, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_70_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (6.278849869577818, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_75_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_7>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (7.478878852284805, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_75_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (7.841017776060286, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_80_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_8>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (9.04104675876727, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_80_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (9.40318568254275, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_85_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_8>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (10.603214665249734, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_85_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (10.965353589025215, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_90_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_9>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (12.165382571732199, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_90_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_0>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (12.52752149550768, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_95_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_9>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (13.727550478214663, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_95_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_5>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (14.089689401990144, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_Lstar_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_L>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-16.031960680127522, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_Lstar_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_star>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-15.669821756352041, 1.3964351270408657, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_30_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_1>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-6.580632306057384, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_30_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_7>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-6.2184933822819035, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_35_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_1>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-5.19953386146266, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_35_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_1>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-4.837394937687179, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_35_2" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_9>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-4.475256013911698, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_40_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_2>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-3.6373659549801935, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_40_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_4>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-3.2752270312047127, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_cube_40_2" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_1>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-2.9130881074292323, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_srgb_0" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_s>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-8.50493913631533, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_srgb_1" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_R>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-8.14280021253985, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_srgb_2" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_G>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-7.780661288764369, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "lbl_srgb_3" (
+                prepend references = @../geo/numbers.usda@</Numbers/digit_B>
+            )
+            {
+                float3 xformOp:scale = (0.060356487, 0.060356487, 0.125)
+                double3 xformOp:translate = (-7.418522364988889, 4.821069461887741, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "Solids"
+        {
+            def "sph_60" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/sphere.usda@</Sphere>
+            )
+            {
+                rel material:binding = </World/Materials/sph_white>
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (3.1243358129649312, 5.924634334846876, 0.4375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "sph_65" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/sphere.usda@</Sphere>
+            )
+            {
+                rel material:binding = </World/Materials/sph_gray>
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (4.686503719447396, 5.924634334846876, 0.4375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "sph_70" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/sphere.usda@</Sphere>
+            )
+            {
+                rel material:binding = </World/Materials/sph_black>
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (6.248671625929861, 5.924634334846876, 0.4375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "cube_30" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/cube.usda@</Cube>
+            )
+            {
+                rel material:binding = </World/Materials/sph_black>
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-6.248671625929861, 5.924634334846876, 0.4375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "cube_35" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/cube.usda@</Cube>
+            )
+            {
+                rel material:binding = </World/Materials/sph_gray>
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-4.686503719447396, 5.924634334846876, 0.4375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "cube_40" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/cube.usda@</Cube>
+            )
+            {
+                rel material:binding = </World/Materials/sph_white>
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-3.1243358129649295, 5.924634334846876, 0.4375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def "big" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                prepend references = @../geo/sphere.usda@</Sphere>
+            )
+            {
+                rel material:binding = </World/Materials/sph_chrome>
+                float3 xformOp:scale = (2.3390326, 2.3390326, 2.3390326)
+                double3 xformOp:translate = (0, 6.532317167423438, 1.1070163269626094)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "Logo" (
+            prepend references = @../geo/TheMet.usdc@
+        )
+        {
+            float3 xformOp:scale = (3.3414698, 3.3414698, 3.3414698)
+            double3 xformOp:translate = (15.621679064824653, 2, -0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

@@ -1,0 +1,158 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Lighting" (
+        variants = {
+            string lightingMode = "emissive_geo"
+        }
+        prepend variantSets = "lightingMode"
+    )
+    {
+        def Xform "Umbrella_L"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-70, 55, 55)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Xform "Umbrella" (
+                prepend references = @../geo/umbrella.usdz@
+            )
+            {
+            }
+
+            def DiskLight "Key"
+            {
+                color3f inputs:color = (1, 0.96, 0.9)
+                float inputs:intensity = 15000
+                bool inputs:normalize = 1
+                float inputs:radius = 42
+                quatf xformOp:orient = (-0.70710677, 0, 0.70710677, 0)
+                double3 xformOp:translate = (-5, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+
+        def Xform "Umbrella_R"
+        {
+            quatf xformOp:orient = (6.123234e-17, -0, 1, 0)
+            double3 xformOp:translate = (70, 55, 55)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Xform "Umbrella" (
+                prepend references = @../geo/umbrella.usdz@
+            )
+            {
+            }
+
+            def DiskLight "Key"
+            {
+                color3f inputs:color = (1, 0.96, 0.9)
+                float inputs:intensity = 15000
+                bool inputs:normalize = 1
+                float inputs:radius = 42
+                quatf xformOp:orient = (-0.70710677, 0, 0.70710677, 0)
+                double3 xformOp:translate = (-5, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+        variantSet "lightingMode" = {
+            "emissive_geo" {
+                over "Umbrella_L"
+                {
+                    over "Key" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+
+                over "Umbrella_R"
+                {
+                    over "Key" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+
+            }
+            "lux" {
+                over "Umbrella_L"
+                {
+                    over "Key" (
+                        active = true
+                    )
+                    {
+                    }
+
+                    over "Umbrella"
+                    {
+                        over "material"
+                        {
+                            over "glow"
+                            {
+                                over "UsdPreviewSurface"
+                                {
+                                    over "UsdPreviewSurfaceShader"
+                                    {
+                                        float3 inputs:emissiveColor = (0, 0, 0)
+                                    }
+                                }
+
+                                over "AdobeStandardMaterial_4_0"
+                                {
+                                    over "AdobeStandardMaterial_4_0Shader"
+                                    {
+                                        float inputs:emissiveIntensity = 0
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "Umbrella_R"
+                {
+                    over "Key" (
+                        active = true
+                    )
+                    {
+                    }
+
+                    over "Umbrella"
+                    {
+                        over "material"
+                        {
+                            over "glow"
+                            {
+                                over "UsdPreviewSurface"
+                                {
+                                    over "UsdPreviewSurfaceShader"
+                                    {
+                                        float3 inputs:emissiveColor = (0, 0, 0)
+                                    }
+                                }
+
+                                over "AdobeStandardMaterial_4_0"
+                                {
+                                    over "AdobeStandardMaterial_4_0Shader"
+                                    {
+                                        float inputs:emissiveIntensity = 0
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}
+

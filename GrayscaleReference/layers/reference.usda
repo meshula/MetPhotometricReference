@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Reference"
+    {
+        def Xform "RefGrayStrip" (
+            prepend references = @../geo/MMA_Grayscale_sRGB_Copylight_Beta1.1.usdz@</World>
+        )
+        {
+            over "lights"
+            {
+                over "domelight1" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+}
+

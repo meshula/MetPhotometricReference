@@ -1,0 +1,298 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Scope "Materials" (
+        prepend references = @../mtl/chip_materials.usda@</Materials>
+    )
+    {
+    }
+
+    def Xform "Chart"
+    {
+        quatf xformOp:orient = (0.70710677, -0.70710677, -0, -0)
+        double3 xformOp:translate = (0, 1.0625, -19.4)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def "Board" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/plate>
+            float3 xformOp:scale = (33.4, 23.4, 1)
+            double3 xformOp:translate = (0, 11.7, -0.5625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_01_dark_skin" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_dark_skin>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-12.5, 19.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_02_light_skin" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_light_skin>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-7.5, 19.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_03_blue_sky" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_blue_sky>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-2.5, 19.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_04_foliage" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_foliage>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (2.5, 19.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_05_blue_flower" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_blue_flower>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (7.5, 19.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_06_bluish_green" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_bluish_green>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (12.5, 19.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_07_orange" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_orange>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-12.5, 14.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_08_purplish_blue" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_purplish_blue>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-7.5, 14.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_09_moderate_red" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_moderate_red>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-2.5, 14.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_10_purple" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_purple>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (2.5, 14.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_11_yellow_green" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_yellow_green>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (7.5, 14.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_12_orange_yellow" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_orange_yellow>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (12.5, 14.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_13_blue" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_blue>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-12.5, 9.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_14_green" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_green>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-7.5, 9.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_15_red" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_red>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-2.5, 9.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_16_yellow" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_yellow>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (2.5, 9.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_17_magenta" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_magenta>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (7.5, 9.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_18_cyan" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_cyan>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (12.5, 9.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_19_white" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_white>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-12.5, 4.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_20_neutral_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_neutral_8>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-7.5, 4.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_21_neutral_65" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_neutral_65>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (-2.5, 4.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_22_neutral_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_neutral_5>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (2.5, 4.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_23_neutral_35" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_neutral_35>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (7.5, 4.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "chip_24_black" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/chip_black>
+            float3 xformOp:scale = (4.4, 4.4, 0.125)
+            double3 xformOp:translate = (12.5, 4.199999999999999, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

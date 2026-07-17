@@ -1,0 +1,63 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Scope "Materials" (
+        prepend references = @../mtl/studio_materials.usda@</Materials>
+    )
+    {
+    }
+
+    def Xform "Studio"
+    {
+        def "Table" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/matte_black>
+            float3 xformOp:scale = (120, 4, 80)
+            double3 xformOp:translate = (0, -2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "WallBack" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/dark_grey>
+            float3 xformOp:scale = (300, 200, 2)
+            double3 xformOp:translate = (0, 100, -90)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "WallLeft" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/dark_grey>
+            float3 xformOp:scale = (2, 200, 260)
+            double3 xformOp:translate = (-130, 100, 40)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "WallRight" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            prepend references = @../geo/cube.usda@</Cube>
+        )
+        {
+            rel material:binding = </World/Materials/dark_grey>
+            float3 xformOp:scale = (2, 200, 260)
+            double3 xformOp:translate = (130, 100, 40)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

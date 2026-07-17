@@ -1,0 +1,891 @@
+#usda 1.0
+(
+    defaultPrim = "Materials"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Scope "Materials"
+{
+    def Material "chip_dark_skin"
+    {
+        token outputs:surface.connect = </Materials/chip_dark_skin/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.17144111, 0.08437621, 0.05780543) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_light_skin"
+    {
+        token outputs:surface.connect = </Materials/chip_light_skin/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.5394795, 0.3049873, 0.22322796) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_blue_sky"
+    {
+        token outputs:surface.connect = </Materials/chip_blue_sky/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.122138776, 0.19461784, 0.33716363) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_foliage"
+    {
+        token outputs:surface.connect = </Materials/chip_foliage/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.09530747, 0.14995979, 0.05612849) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_blue_flower"
+    {
+        token outputs:surface.connect = </Materials/chip_blue_flower/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.23455058, 0.2158605, 0.43965718) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_bluish_green"
+    {
+        token outputs:surface.connect = </Materials/chip_bluish_green/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.13563333, 0.50888133, 0.40197778) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_orange"
+    {
+        token outputs:surface.connect = </Materials/chip_orange/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.67244315, 0.20863687, 0.02518686) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_purplish_blue"
+    {
+        token outputs:surface.connect = </Materials/chip_purplish_blue/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.08021982, 0.104616486, 0.38132602) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_moderate_red"
+    {
+        token outputs:surface.connect = </Materials/chip_moderate_red/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.5332764, 0.10224173, 0.12477182) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_purple"
+    {
+        token outputs:surface.connect = </Materials/chip_purple/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.11193243, 0.045186203, 0.14995979) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_yellow_green"
+    {
+        token outputs:surface.connect = </Materials/chip_yellow_green/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.33716363, 0.5028865, 0.051269457) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_orange_yellow"
+    {
+        token outputs:surface.connect = </Materials/chip_orange_yellow/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.7454042, 0.3662526, 0.027320892) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_blue"
+    {
+        token outputs:surface.connect = </Materials/chip_blue/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.039546236, 0.046665087, 0.3049873) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_green"
+    {
+        token outputs:surface.connect = </Materials/chip_green/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.061246052, 0.29613826, 0.06662594) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_red"
+    {
+        token outputs:surface.connect = </Materials/chip_red/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.4286905, 0.03688945, 0.045186203) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_yellow"
+    {
+        token outputs:surface.connect = </Materials/chip_yellow/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.7991027, 0.57112485, 0.013702083) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_magenta"
+    {
+        token outputs:surface.connect = </Materials/chip_magenta/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.49693298, 0.093058966, 0.30054379) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_cyan"
+    {
+        token outputs:surface.connect = </Materials/chip_cyan/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.002428216, 0.23455058, 0.35640013) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_white"
+    {
+        token outputs:surface.connect = </Materials/chip_white/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.8962694, 0.8962694, 0.8879231) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_neutral_8"
+    {
+        token outputs:surface.connect = </Materials/chip_neutral_8/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.57758045, 0.57758045, 0.57758045) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_neutral_65"
+    {
+        token outputs:surface.connect = </Materials/chip_neutral_65/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.3515326, 0.3515326, 0.3515326) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_neutral_5"
+    {
+        token outputs:surface.connect = </Materials/chip_neutral_5/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.19461784, 0.19461784, 0.19120169) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_neutral_35"
+    {
+        token outputs:surface.connect = </Materials/chip_neutral_35/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.09084171, 0.09084171, 0.09084171) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "chip_black"
+    {
+        token outputs:surface.connect = </Materials/chip_black/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.034339808, 0.034339808, 0.034339808) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_05"
+    {
+        token outputs:surface.connect = </Materials/gray_05/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0039359396, 0.0039359396, 0.0039359396) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_10"
+    {
+        token outputs:surface.connect = </Materials/gray_10/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.010022826, 0.010022826, 0.010022826) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_15"
+    {
+        token outputs:surface.connect = </Materials/gray_15/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.019606648, 0.019606648, 0.019606648) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_20"
+    {
+        token outputs:surface.connect = </Materials/gray_20/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.033104766, 0.033104766, 0.033104766) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_25"
+    {
+        token outputs:surface.connect = </Materials/gray_25/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.05087609, 0.05087609, 0.05087609) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_30"
+    {
+        token outputs:surface.connect = </Materials/gray_30/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.073238954, 0.073238954, 0.073238954) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_35"
+    {
+        token outputs:surface.connect = </Materials/gray_35/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.10048151, 0.10048151, 0.10048151) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_40"
+    {
+        token outputs:surface.connect = </Materials/gray_40/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.13286832, 0.13286832, 0.13286832) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_45"
+    {
+        token outputs:surface.connect = </Materials/gray_45/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.17064494, 0.17064494, 0.17064494) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_50"
+    {
+        token outputs:surface.connect = </Materials/gray_50/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.21404114, 0.21404114, 0.21404114) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_55"
+    {
+        token outputs:surface.connect = </Materials/gray_55/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.26327342, 0.26327342, 0.26327342) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_60"
+    {
+        token outputs:surface.connect = </Materials/gray_60/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.31854677, 0.31854677, 0.31854677) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_65"
+    {
+        token outputs:surface.connect = </Materials/gray_65/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.38005632, 0.38005632, 0.38005632) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_70"
+    {
+        token outputs:surface.connect = </Materials/gray_70/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.44798842, 0.44798842, 0.44798842) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_75"
+    {
+        token outputs:surface.connect = </Materials/gray_75/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.52252156, 0.52252156, 0.52252156) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_80"
+    {
+        token outputs:surface.connect = </Materials/gray_80/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.60382736, 0.60382736, 0.60382736) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_85"
+    {
+        token outputs:surface.connect = </Materials/gray_85/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.6920711, 0.6920711, 0.6920711) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_90"
+    {
+        token outputs:surface.connect = </Materials/gray_90/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.7874123, 0.7874123, 0.7874123) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "gray_95"
+    {
+        token outputs:surface.connect = </Materials/gray_95/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.8900054, 0.8900054, 0.8900054) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "plate"
+    {
+        token outputs:surface.connect = </Materials/plate/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.010022826, 0.010022826, 0.010022826) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "label_ink"
+    {
+        token outputs:surface.connect = </Materials/label_ink/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.52252156, 0.52252156, 0.52252156) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.9
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "sph_white"
+    {
+        token outputs:surface.connect = </Materials/sph_white/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.8796224, 0.8796224, 0.8796224) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.2
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "sph_gray"
+    {
+        token outputs:surface.connect = </Materials/sph_gray/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.18447499, 0.18447499, 0.18447499) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.2
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "sph_black"
+    {
+        token outputs:surface.connect = </Materials/sph_black/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0056053917, 0.0056053917, 0.0056053917) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 0
+            float inputs:roughness = 0.2
+            color3f inputs:specularColor = (0.02, 0.02, 0.02)
+            int inputs:useSpecularWorkflow = 1
+            token outputs:surface
+        }
+    }
+
+    def Material "sph_chrome"
+    {
+        token outputs:surface.connect = </Materials/sph_chrome/Surface.outputs:surface>
+
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.55, 0.556, 0.553) (
+                colorSpace = "lin_rec709_scene"
+            )
+            float inputs:metallic = 1
+            float inputs:roughness = 0
+            int inputs:useSpecularWorkflow = 0
+            token outputs:surface
+        }
+    }
+}
+
