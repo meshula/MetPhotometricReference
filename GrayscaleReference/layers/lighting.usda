@@ -101,7 +101,7 @@ def Xform "World"
                                 {
                                     over "UsdPreviewSurfaceShader"
                                     {
-                                        float3 inputs:emissiveColor = (0, 0, 0)
+                                        color3f inputs:emissiveColor = (0, 0, 0)
                                     }
                                 }
 
@@ -135,7 +135,7 @@ def Xform "World"
                                 {
                                     over "UsdPreviewSurfaceShader"
                                     {
-                                        float3 inputs:emissiveColor = (0, 0, 0)
+                                        color3f inputs:emissiveColor = (0, 0, 0)
                                     }
                                 }
 

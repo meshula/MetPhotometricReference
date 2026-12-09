@@ -21,6 +21,10 @@ Chip colors are the classic 24-patch (BabelColor/X-Rite) 8-bit sRGB reference
 values, converted sRGB->linear at author time and tagged with the CIF color
 space nomenclature ``lin_rec709_scene``.
 
+Requires the pip-installable OpenUSD bindings (``pip install usd-core``).
+See requirements.txt and README.md for the conda environment used to build and
+validate the scene.
+
 Run:  python3 build_colorchecker.py
 """
 
@@ -880,13 +884,18 @@ def _umbrella_with_light(stage, name, pos, target):
 
 
 def _glow_emissive_targets(side):
-    """(attr_path, value) overrides that silence the umbrella's glow emission."""
+    """(attr_path, value) overrides that silence the umbrella's glow emission.
+
+    The umbrella is a referenced asset, so its attribute types come from the
+    reference arc.  ``repair_materialx_colors.py`` normalizes those to
+    ``color3f``; if an unrepaired ``float3`` asset is referenced anyway,
+    ``write_materialx_colors()`` promotes the override to color3f in a layer
+    stronger than the lighting reference arc.
+    """
     base = "/World/Lighting/%s/Umbrella/material/glow" % side
     return [
         ("%s/UsdPreviewSurface/UsdPreviewSurfaceShader.inputs:emissiveColor" % base,
          Gf.Vec3f(0, 0, 0)),
-        ("%s/AdobeStandardMaterial_4_0/AdobeStandardMaterial_4_0Shader"
-         ".inputs:emissiveColor" % base, Gf.Vec3f(0, 0, 0)),
         ("%s/AdobeStandardMaterial_4_0/AdobeStandardMaterial_4_0Shader"
          ".inputs:emissiveIntensity" % base, 0.0),
     ]
@@ -1066,6 +1075,152 @@ def write_assembly():
     return path
 
 
+# --------------------------------------------------------------------------- #
+# layers/materialx_colors.usda (MaterialX type repair)
+# --------------------------------------------------------------------------- #
+MATERIALX_COLOR_INPUTS = ("diffuseColor", "emissiveColor", "specularColor")
+
+
+def _materialx_color_values(stage):
+    """Collect constant color inputs that MaterialX would read as vector3.
+
+    Returns a mapping of prim path -> {input name: color value}.  Connected
+    inputs are skipped: ``UsdUVTexture.rgb`` is already declared as color3 in
+    the MaterialX UsdPreviewSurface node library.
+    """
+    found = {}
+    for prim in stage.Traverse():
+        if not prim.IsA(UsdShade.Shader):
+            continue
+        shader = UsdShade.Shader(prim)
+        if shader.GetIdAttr().Get() != "UsdPreviewSurface":
+            continue
+        for inp in shader.GetInputs():
+            name = inp.GetBaseName()
+            if name not in MATERIALX_COLOR_INPUTS:
+                continue
+            attr = inp.GetAttr()
+            if attr.GetTypeName() == Sdf.ValueTypeNames.Color3f:
+                continue
+            if inp.HasConnectedSource():
+                continue
+            value = attr.Get()
+            if value is None:
+                continue
+            found.setdefault(prim.GetPath(), {})[name] = Gf.Vec3f(*value)
+    return found
+
+
+def _ensure_over_prim_spec(base_spec, rel_path):
+    """Return the over prim spec at *rel_path*, creating name children."""
+    spec = base_spec
+    for comp in rel_path.split("/"):
+        if not comp:
+            continue
+        child = spec.nameChildren.get(comp)
+        if child is None:
+            child = Sdf.PrimSpec(spec, comp, Sdf.SpecifierOver)
+        spec = child
+    return spec
+
+
+def _author_color3_spec(base_spec, rel_path, name, value):
+    """Author an ``inputs:<name>`` attribute as color3f under *base_spec*."""
+    spec = _ensure_over_prim_spec(base_spec, rel_path)
+    prop_name = "inputs:" + name
+    existing = spec.properties.get(prop_name)
+    if existing is not None:
+        spec.RemoveProperty(existing)
+    attr = Sdf.AttributeSpec(
+        spec, prop_name, Sdf.ValueTypeNames.Color3f)
+    attr.default = value
+
+
+def write_materialx_colors():
+    """Promote UsdPreviewSurface color inputs from float3 to color3.
+
+    The chart/studio materials authored here already use ``color3f``.  The
+    referenced umbrella and grayscale USDZ assets, however, were exported with
+    ``float3`` diffuse/emissive/specular inputs.  MaterialX 1.39 reads those as
+    vector3 and reports e.g.::
+
+        node 'Surface' input 'emissiveColor' does not match MaterialX
+        (declared color3, authored vector3)
+
+    Reference-arc opinions are stronger than opinions in the layer that
+    introduces the reference, so the authored ``color3f`` must live in a layer
+    that is stronger than both ``lighting.usda`` and ``reference.usda``.  This
+    function writes that layer and puts it first in the assembly's subLayers.
+    """
+    assembly = os.path.join(BASE, "colorchecker_env.usda")
+    layer_path = os.path.join(LAYERS_DIR, "materialx_colors.usda")
+    if os.path.exists(layer_path):
+        os.remove(layer_path)
+
+    stage = Usd.Stage.Open(assembly, Usd.Stage.LoadAll)
+    lighting = stage.GetPrimAtPath("/World/Lighting")
+    vset = lighting.GetVariantSets().GetVariantSet(LIGHTING_VARIANT_SET)
+    default_selection = vset.GetVariantSelection()
+
+    # The umbrella's glow differs between lighting variants, so author those
+    # values inside matching variant specs (emissive_geo on, lux off).
+    variant_colors = {}
+    for variant in LIGHTING_VARIANTS:
+        vset.SetVariantSelection(variant)
+        variant_colors[variant] = {
+            path: inputs for path, inputs in _materialx_color_values(stage).items()
+            if str(path).startswith("/World/Lighting/")
+        }
+    vset.SetVariantSelection(default_selection)
+
+    constant_colors = {
+        path: inputs for path, inputs in _materialx_color_values(stage).items()
+        if not str(path).startswith("/World/Lighting/")
+    }
+
+    count = sum(len(inputs) for inputs in constant_colors.values())
+    count += sum(len(inputs)
+                 for path_values in variant_colors.values()
+                 for inputs in path_values.values())
+    if count == 0:
+        print("MaterialX color inputs already use color3f")
+        return None
+
+    repair = Sdf.Layer.CreateNew(layer_path)
+    world_spec = Sdf.CreatePrimInLayer(repair, "/World")
+    world_spec.specifier = Sdf.SpecifierOver
+    for path, inputs in constant_colors.items():
+        rel = str(path)[len("/World/"):]
+        for name, value in inputs.items():
+            _author_color3_spec(world_spec, rel, name, value)
+
+    lighting_spec = Sdf.CreatePrimInLayer(repair, "/World/Lighting")
+    lighting_spec.specifier = Sdf.SpecifierOver
+    for variant in LIGHTING_VARIANTS:
+        Sdf.CreateVariantInLayer(
+            repair, "/World/Lighting", LIGHTING_VARIANT_SET, variant)
+    for variant, path_values in variant_colors.items():
+        variant_spec = lighting_spec.variantSets[
+            LIGHTING_VARIANT_SET].variants[variant]
+        for path, inputs in path_values.items():
+            rel = str(path)[len("/World/Lighting/"):]
+            for name, value in inputs.items():
+                _author_color3_spec(variant_spec.primSpec, rel, name, value)
+
+    repair.Save()
+
+    # Strongest first: this layer must outrank the reference arcs in
+    # lighting.usda and reference.usda.
+    root = stage.GetRootLayer()
+    layer_rel = "layers/materialx_colors.usda"
+    root.subLayerPaths = [layer_rel] + [
+        p for p in root.subLayerPaths if p != layer_rel]
+    root.Save()
+
+    print("Promoted %d MaterialX color inputs to color3f" % count)
+    return layer_path
+
+
 def _author_review_camera(stage, scene_range, fov_v_deg=50.0):
     """Define /World/ReviewCam looking down -Z, framing *scene_range*."""
     mn, mx = scene_range.GetMin(), scene_range.GetMax()
@@ -1114,6 +1269,9 @@ def main():
     written.append(write_annotations())
     written.append(write_reference())
     written.append(write_assembly())
+    materialx_layer = write_materialx_colors()
+    if materialx_layer:
+        written.append(materialx_layer)
 
     print("Wrote %d files:" % len(written))
     for p in written:
